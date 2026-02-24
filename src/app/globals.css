@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff7f1;
+  --foreground: #2a1410;
+  --cream: #fff3e6;
+  --cream-2: #ffe8d1;
+  --red-900: #3b0b0b;
+  --red-700: #7a1515;
+  --red-600: #b01a1a;
+  --red-500: #d61f1f;
+  --red-400: #ef4b4b;
+  --red-600-10: rgba(176, 26, 26, 0.1);
+  --red-600-15: rgba(176, 26, 26, 0.15);
+  --red-600-20: rgba(176, 26, 26, 0.2);
+  --red-600-30: rgba(176, 26, 26, 0.3);
+  --red-600-40: rgba(176, 26, 26, 0.4);
+  --red-700-10: rgba(122, 21, 21, 0.1);
+  --red-700-15: rgba(122, 21, 21, 0.15);
+  --red-700-20: rgba(122, 21, 21, 0.2);
+  --orange-400: #f59f3a;
+  --ink: #2a1410;
+  --muted: #6d4b43;
+  --paper: #fffdf9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #120a08;
+    --foreground: #f7e6d6;
+    --cream: #1b0f0b;
+    --cream-2: #281410;
+    --red-900: #f7d9d9;
+    --red-700: #f2b7b7;
+    --red-600: #ec9a9a;
+    --red-500: #e66f6f;
+    --red-400: #f19b9b;
+    --red-600-10: rgba(236, 154, 154, 0.16);
+    --red-600-15: rgba(236, 154, 154, 0.2);
+    --red-600-20: rgba(236, 154, 154, 0.24);
+    --red-600-30: rgba(236, 154, 154, 0.3);
+    --red-600-40: rgba(236, 154, 154, 0.4);
+    --red-700-10: rgba(242, 183, 183, 0.18);
+    --red-700-15: rgba(242, 183, 183, 0.22);
+    --red-700-20: rgba(242, 183, 183, 0.26);
+    --orange-400: #f6b36a;
+    --ink: #f7e6d6;
+    --muted: #d6b9ae;
+    --paper: #1a0f0b;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.delay-1 {
+  animation-delay: 120ms;
+}
+
+.delay-2 {
+  animation-delay: 220ms;
+}
+
+.delay-3 {
+  animation-delay: 320ms;
+}
+
+.delay-4 {
+  animation-delay: 420ms;
+}
+
+.delay-5 {
+  animation-delay: 520ms;
+}
+
+.pulse-soft {
+  animation: pulseSoft 3.5s ease-in-out infinite;
+}
+
+.shadow-red-soft {
+  box-shadow: 0 24px 60px rgba(176, 26, 26, 0.25);
+}
+
+.shadow-red-soft-sm {
+  box-shadow: 0 16px 40px rgba(176, 26, 26, 0.18);
+}
+
+.shadow-red-soft-xs {
+  box-shadow: 0 10px 24px rgba(176, 26, 26, 0.12);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
 }
